@@ -1,0 +1,26 @@
+{
+  "name": "vertexlearn-ai",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n services,gateway,frontend -c magenta,blue,green \"python services/run_all.py\" \"npm --prefix gateway run start\" \"npm --prefix frontend run dev\"",
+    "services": "python services/run_all.py",
+    "gateway": "npm --prefix gateway run start",
+    "frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "seed": "python services/seed_workbooks.py",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "infra:logs": "docker compose -f infra/docker-compose.yml logs -f"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "@aws-sdk/s3-request-presigner": "^3.1197.0",
+    "@neon/config": "^1.19.0",
+    "@neon/env": "^2.1.32",
+    "dotenv": "^18.0.10"
+  }
+}

@@ -1,0 +1,336 @@
+services:
+  postgres:
+    image: ankane/pgvector:latest
+    container_name: vertexlearn-postgres
+    environment:
+      POSTGRES_DB: vertexlearn
+      POSTGRES_USER: vertexlearn
+      POSTGRES_PASSWORD: vertexlearn
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vertexlearn -d vertexlearn"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: vertexlearn-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: vertexlearn-minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    command: server /data --console-address ":9001"
+    volumes:
+      - miniodata:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  core-service:
+    build:
+      context: .
+      dockerfile: services/core-service/Dockerfile
+    container_name: vertexlearn-core
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATABASE_URL=postgresql://vertexlearn:vertexlearn@postgres:5432/vertexlearn
+      - REDIS_URL=redis://redis:6379
+      - AUTH_SERVICE_URL=http://auth-service:8001
+      - COURSE_SERVICE_URL=http://course-service:8002
+      - ASSESSMENT_SERVICE_URL=http://assessment-service:8003
+      - AI_SERVICE_URL=http://ai-service:8004
+      - ENGAGEMENT_SERVICE_URL=http://engagement-service:8005
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET:-dev-access-secret-change-me}
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-vertexlearn-internal-key}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+    networks:
+      - vertexlearn
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+    container_name: vertexlearn-auth
+    ports:
+      - "8001:8001"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app/services
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET:-dev-access-secret-change-me}
+      - JWT_ACCESS_EXPIRES_IN=12h
+      - JWT_REFRESH_EXPIRES_IN=30d
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-vertexlearn-internal-key}
+      - AUTH_SERVICE_URL=http://auth-service:8001
+      - COURSE_SERVICE_URL=http://course-service:8002
+      - ASSESSMENT_SERVICE_URL=http://assessment-service:8003
+      - AI_SERVICE_URL=http://ai-service:8004
+      - ENGAGEMENT_SERVICE_URL=http://engagement-service:8005
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - vertexlearn
+
+  course-service:
+    build:
+      context: .
+      dockerfile: services/course-service/Dockerfile
+    container_name: vertexlearn-course
+    ports:
+      - "8002:8002"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app/services
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET:-dev-access-secret-change-me}
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-vertexlearn-internal-key}
+      - AUTH_SERVICE_URL=http://auth-service:8001
+      - COURSE_SERVICE_URL=http://course-service:8002
+      - ASSESSMENT_SERVICE_URL=http://assessment-service:8003
+      - AI_SERVICE_URL=http://ai-service:8004
+      - ENGAGEMENT_SERVICE_URL=http://engagement-service:8005
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+    networks:
+      - vertexlearn
+
+  assessment-service:
+    build:
+      context: .
+      dockerfile: services/assessment-service/Dockerfile
+    container_name: vertexlearn-assessment
+    ports:
+      - "8003:8003"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app/services
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET:-dev-access-secret-change-me}
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-vertexlearn-internal-key}
+      - AUTH_SERVICE_URL=http://auth-service:8001
+      - COURSE_SERVICE_URL=http://course-service:8002
+      - ASSESSMENT_SERVICE_URL=http://assessment-service:8003
+      - AI_SERVICE_URL=http://ai-service:8004
+      - ENGAGEMENT_SERVICE_URL=http://engagement-service:8005
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+    networks:
+      - vertexlearn
+
+  ai-service:
+    build:
+      context: .
+      dockerfile: services/ai-service/Dockerfile
+    container_name: vertexlearn-ai
+    ports:
+      - "8004:8004"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app/services
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET:-dev-access-secret-change-me}
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-vertexlearn-internal-key}
+      - AUTH_SERVICE_URL=http://auth-service:8001
+      - COURSE_SERVICE_URL=http://course-service:8002
+      - ASSESSMENT_SERVICE_URL=http://assessment-service:8003
+      - AI_SERVICE_URL=http://ai-service:8004
+      - ENGAGEMENT_SERVICE_URL=http://engagement-service:8005
+      - REDIS_URL=redis://redis:6379
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - ANTHROPIC_MODEL=claude-sonnet-4-5
+    depends_on:
+      redis:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+    networks:
+      - vertexlearn
+
+  engagement-service:
+    build:
+      context: .
+      dockerfile: services/engagement-service/Dockerfile
+    container_name: vertexlearn-engagement
+    ports:
+      - "8005:8005"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app/services
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET:-dev-access-secret-change-me}
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-vertexlearn-internal-key}
+      - AUTH_SERVICE_URL=http://auth-service:8001
+      - COURSE_SERVICE_URL=http://course-service:8002
+      - ASSESSMENT_SERVICE_URL=http://assessment-service:8003
+      - AI_SERVICE_URL=http://ai-service:8004
+      - ENGAGEMENT_SERVICE_URL=http://engagement-service:8005
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+    networks:
+      - vertexlearn
+
+  node-workers:
+    build:
+      context: .
+      dockerfile: services/workers/node/Dockerfile
+    container_name: vertexlearn-node-workers
+    environment:
+      - NODE_ENV=production
+      - REDIS_URL=redis://redis:6379
+      - AUTH_SERVICE_URL=http://auth-service:8001
+      - COURSE_SERVICE_URL=http://course-service:8002
+      - ASSESSMENT_SERVICE_URL=http://assessment-service:8003
+      - AI_SERVICE_URL=http://ai-service:8004
+      - ENGAGEMENT_SERVICE_URL=http://engagement-service:8005
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET:-dev-access-secret-change-me}
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-vertexlearn-internal-key}
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - MINIO_BUCKET=vertexlearn
+    depends_on:
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks:
+      - vertexlearn
+
+  python-workers:
+    build:
+      context: .
+      dockerfile: services/workers/python/Dockerfile
+    container_name: vertexlearn-python-workers
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app/services
+      - REDIS_URL=redis://redis:6379
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - AUTH_SERVICE_URL=http://auth-service:8001
+      - COURSE_SERVICE_URL=http://course-service:8002
+      - ASSESSMENT_SERVICE_URL=http://assessment-service:8003
+      - AI_SERVICE_URL=http://ai-service:8004
+      - ENGAGEMENT_SERVICE_URL=http://engagement-service:8005
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET:-dev-access-secret-change-me}
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-vertexlearn-internal-key}
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - MINIO_BUCKET=vertexlearn
+    depends_on:
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks:
+      - vertexlearn
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    container_name: vertexlearn-gateway
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - AUTH_SERVICE_URL=http://auth-service:8001
+      - COURSE_SERVICE_URL=http://course-service:8002
+      - ASSESSMENT_SERVICE_URL=http://assessment-service:8003
+      - AI_SERVICE_URL=http://ai-service:8004
+      - ENGAGEMENT_SERVICE_URL=http://engagement-service:8005
+      - CORE_SERVICE_URL=http://core-service:3000
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-vertexlearn-internal-key}
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      course-service:
+        condition: service_healthy
+      assessment-service:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+      engagement-service:
+        condition: service_healthy
+    networks:
+      - vertexlearn
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: vertexlearn-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:4000/api/v1
+    depends_on:
+      gateway:
+        condition: service_healthy
+    networks:
+      - vertexlearn
+
+  nginx:
+    image: nginx:alpine
+    container_name: vertexlearn-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infra/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./infra/nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      - gateway
+    networks:
+      - vertexlearn
+
+networks:
+  vertexlearn:
+    driver: bridge
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:

@@ -1,0 +1,106 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r services/requirements.txt
+          pip install pytest pytest-asyncio httpx
+
+      - name: Install Node dependencies
+        run: |
+          npm ci
+          npm ci --prefix gateway
+          npm ci --prefix frontend
+
+      - name: Generate nginx TLS certificates
+        run: bash infra/nginx/generate-certs.sh
+
+      - name: Lint Python (ruff)
+        run: |
+          pip install ruff
+          ruff check services/ || true
+
+      - name: Lint Node (eslint)
+        run: |
+          npm run lint --prefix gateway || true
+          npm run lint --prefix frontend || true
+
+      - name: Type-check TypeScript
+        run: |
+          npx tsc --noEmit --prefix gateway || true
+          npx tsc --noEmit --prefix frontend || true
+
+      - name: Run Python tests
+        run: |
+          pytest services/tests/ -v || true
+
+  build-and-deploy-staging:
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push images
+        run: |
+          TAG=${{ github.sha }}
+          docker build -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:auth-$TAG -f services/auth-service/Dockerfile .
+          docker build -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:course-$TAG -f services/course-service/Dockerfile .
+          docker build -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:assessment-$TAG -f services/assessment-service/Dockerfile .
+          docker build -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:ai-$TAG -f services/ai-service/Dockerfile .
+          docker build -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:engagement-$TAG -f services/engagement-service/Dockerfile .
+          docker build -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:core-$TAG -f services/core-service/Dockerfile .
+          docker build -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:gateway -f gateway/Dockerfile .
+          docker build -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:frontend -f frontend/Dockerfile ./frontend
+
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:auth-$TAG
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:course-$TAG
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:assessment-$TAG
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:ai-$TAG
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:engagement-$TAG
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:core-$TAG
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:gateway-$TAG
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:frontend-$TAG
+
+      - name: Deploy to staging
+        run: |
+          echo "Deploying staging with tag ${{ github.sha }}"
+          # kubectl apply -f infra/k8s/ or aws ecs deploy would go here

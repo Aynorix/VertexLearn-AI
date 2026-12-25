@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "frontend/package.json", "use": "@vercel/static-build", "config": { "distDir": "dist" } },
+    { "src": "api/gateway/index.js", "use": "@vercel/node" },
+    { "src": "api/core/index.js", "use": "@vercel/node" },
+    { "src": "api/services/auth/index.py", "use": "@vercel/python" },
+    { "src": "api/services/course/index.py", "use": "@vercel/python" },
+    { "src": "api/services/assessment/index.py", "use": "@vercel/python" },
+    { "src": "api/services/ai/index.py", "use": "@vercel/python" },
+    { "src": "api/services/engagement/index.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    { "src": "/api/v1/(.*)", "dest": "/api/gateway/index.js" },
+    { "src": "/api/services/auth/.*", "dest": "/api/services/auth/index.py" },
+    { "src": "/api/services/course/.*", "dest": "/api/services/course/index.py" },
+    { "src": "/api/services/assessment/.*", "dest": "/api/services/assessment/index.py" },
+    { "src": "/api/services/ai/.*", "dest": "/api/services/ai/index.py" },
+    { "src": "/api/services/engagement/.*", "dest": "/api/services/engagement/index.py" },
+    { "src": "/api/services/core/.*", "dest": "/api/core/index.js" },
+    { "src": "/(.*)", "dest": "/frontend/dist/index.html" }
+  ]
+}

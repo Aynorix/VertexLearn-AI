@@ -1,0 +1,705 @@
+{
+  "users": [
+    {
+      "id": "u-student-1",
+      "full_name": "Demo Student",
+      "email": "student@vertexlearn.ai",
+      "password_hash": "fcc99a0415b797bd904eb595bb3355dc:49772daabc32b79f6c1e1d26c66748bc6df56998984d0d601ebdacab5c3ed70689549f7b0059f5c540822fc2e13759bbb30af07bc721844208f057b1d9617bb4",
+      "roles": [
+        "student"
+      ],
+      "avatar_url": null,
+      "is_active": true,
+      "created_at": "2026-12-09T10:04:11.925Z"
+    },
+    {
+      "id": "u-student-2",
+      "full_name": "Ananya Sharma",
+      "email": "ananya@vertexlearn.ai",
+      "password_hash": "fcc99a0415b797bd904eb595bb3355dc:49772daabc32b79f6c1e1d26c66748bc6df56998984d0d601ebdacab5c3ed70689549f7b0059f5c540822fc2e13759bbb30af07bc721844208f057b1d9617bb4",
+      "roles": [
+        "student"
+      ],
+      "avatar_url": null,
+      "is_active": true,
+      "created_at": "2026-12-11T10:04:11.925Z"
+    },
+    {
+      "id": "u-instructor-1",
+      "full_name": "Rohit Instructor",
+      "email": "instructor@vertexlearn.ai",
+      "password_hash": "fcc99a0415b797bd904eb595bb3355dc:49772daabc32b79f6c1e1d26c66748bc6df56998984d0d601ebdacab5c3ed70689549f7b0059f5c540822fc2e13759bbb30af07bc721844208f057b1d9617bb4",
+      "roles": [
+        "instructor"
+      ],
+      "avatar_url": null,
+      "is_active": true,
+      "created_at": "2026-11-28T10:04:11.925Z"
+    },
+    {
+      "id": "u-admin-1",
+      "full_name": "Meera Admin",
+      "email": "admin@vertexlearn.ai",
+      "password_hash": "fcc99a0415b797bd904eb595bb3355dc:49772daabc32b79f6c1e1d26c66748bc6df56998984d0d601ebdacab5c3ed70689549f7b0059f5c540822fc2e13759bbb30af07bc721844208f057b1d9617bb4",
+      "roles": [
+        "super_admin"
+      ],
+      "avatar_url": null,
+      "is_active": true,
+      "created_at": "2026-11-23T10:04:11.925Z"
+    }
+  ],
+  "refresh_tokens": [],
+  "courses": [
+    {
+      "id": "c-101",
+      "instructor_id": "u-instructor-1",
+      "title": "Foundations of Machine Learning",
+      "description": "A practical introduction to supervised and unsupervised learning, from linear regression to clustering, with hands-on notebooks.",
+      "category": "Data Science",
+      "difficulty": "beginner",
+      "thumbnail_url": null,
+      "price": 0,
+      "status": "approved",
+      "created_at": "2026-12-03T10:04:11.925Z"
+    },
+    {
+      "id": "c-102",
+      "instructor_id": "u-instructor-1",
+      "title": "Full-Stack Web Development with React & Node",
+      "description": "Build and deploy production web apps: React frontends, Express APIs, PostgreSQL schemas, auth, testing and CI/CD.",
+      "category": "Web Development",
+      "difficulty": "intermediate",
+      "thumbnail_url": null,
+      "price": 49,
+      "status": "approved",
+      "created_at": "2026-12-05T10:04:11.925Z"
+    },
+    {
+      "id": "c-103",
+      "instructor_id": "u-instructor-1",
+      "title": "Cloud Architecture on AWS",
+      "description": "Design scalable, resilient systems on AWS: VPCs, ECS, load balancing, object storage, queues and observability.",
+      "category": "Cloud",
+      "difficulty": "advanced",
+      "thumbnail_url": null,
+      "price": 79,
+      "status": "approved",
+      "created_at": "2026-12-08T10:04:11.925Z"
+    },
+    {
+      "id": "c-104",
+      "instructor_id": "u-instructor-1",
+      "title": "Python for Data Analysis",
+      "description": "Clean, transform and analyse real datasets with pandas, NumPy and visualisation.",
+      "category": "Data Science",
+      "difficulty": "beginner",
+      "thumbnail_url": null,
+      "price": 29,
+      "status": "pending",
+      "created_at": "2026-12-22T10:04:11.925Z"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m-1",
+      "course_id": "c-101",
+      "title": "Introduction & Setup",
+      "order_index": 0
+    },
+    {
+      "id": "m-2",
+      "course_id": "c-101",
+      "title": "Regression",
+      "order_index": 1
+    },
+    {
+      "id": "m-3",
+      "course_id": "c-101",
+      "title": "Classification",
+      "order_index": 2
+    },
+    {
+      "id": "m-4",
+      "course_id": "c-102",
+      "title": "React fundamentals",
+      "order_index": 0
+    },
+    {
+      "id": "m-5",
+      "course_id": "c-102",
+      "title": "Express & PostgreSQL",
+      "order_index": 1
+    },
+    {
+      "id": "m-6",
+      "course_id": "c-102",
+      "title": "Deployment",
+      "order_index": 2
+    },
+    {
+      "id": "m-7",
+      "course_id": "c-103",
+      "title": "Networking on AWS",
+      "order_index": 0
+    },
+    {
+      "id": "m-8",
+      "course_id": "c-103",
+      "title": "Compute: ECS & Lambda",
+      "order_index": 1
+    },
+    {
+      "id": "m-9",
+      "course_id": "c-104",
+      "title": "Data analysis with Pandas",
+      "order_index": 0
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l-1",
+      "module_id": "m-1",
+      "title": "What is machine learning?",
+      "order_index": 0,
+      "duration_seconds": 640,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "Machine learning is a branch of artificial intelligence that lets computers learn patterns from data instead of following hand-written rules. In traditional programming we write rules and data goes in to produce answers. In machine learning we give data and answers, and the system learns the rules. A model is a mathematical function that maps inputs, called features, to an output, called a prediction. Supervised learning uses labelled examples, where each input has a known correct output. Unsupervised learning finds structure in unlabelled data, for example clustering customers into groups. Reinforcement learning trains an agent by rewarding good actions and penalising bad ones. The quality of a machine learning system depends heavily on the data it learns from. Good data must be relevant, clean and representative of the real world. If the training data contains bias, the model will learn and repeat that bias. Overfitting happens when a model memorises the training data instead of learning general patterns, so it performs well on training examples but poorly on new data. Underfitting is the opposite: the model is too simple and misses the real pattern. The usual workflow is to collect data, prepare it, choose a model, train it, evaluate it on unseen data and then deploy it."
+    },
+    {
+      "id": "l-2",
+      "module_id": "m-1",
+      "title": "Setting up your environment",
+      "order_index": 1,
+      "duration_seconds": 512,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "A reliable environment makes experiments reproducible. We recommend Python with a virtual environment for every project. Create the environment with python -m venv .venv and activate it before installing packages. The core libraries are NumPy for numerical arrays, pandas for tabular data, scikit-learn for classical machine learning models and Jupyter for interactive notebooks. Pin your package versions in a requirements file so that another developer can recreate the exact same setup. Use git for version control and commit notebooks together with their data sources. Always separate your project into data, notebooks and source folders. Store datasets outside of git when they are large, and document where the data came from. A common mistake is installing packages globally, which creates conflicts between projects. Another mistake is random train and test splits without a fixed random seed. Fixing the seed makes your results reproducible and easier to debug. Finally, learn to read error messages carefully. Most failures come from a missing package, a wrong file path or a mismatch between the data shape your model expects and the shape of your input."
+    },
+    {
+      "id": "l-3",
+      "module_id": "m-2",
+      "title": "Linear regression from scratch",
+      "order_index": 0,
+      "duration_seconds": 1310,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "Linear regression predicts a continuous number by fitting a straight line through the data. The model is written as y equals w times x plus b, where w is the weight or slope and b is the bias or intercept. For more than one feature the model becomes y equals w dot x plus b. We measure how wrong the model is with a loss function. For linear regression we use mean squared error, which is the average of the squared differences between predictions and true values. Squaring makes all errors positive and punishes large errors more strongly. Training means finding the weights that minimise this loss. Ordinary least squares has a closed-form solution called the normal equation, but for large datasets we usually optimise iteratively with gradient descent. Before training, scale your features so that they have similar ranges. Feature scaling helps gradient descent converge faster and makes coefficients easier to compare. R-squared measures the fraction of variance in the target that the model explains, from zero to one. Always evaluate on a hold-out test set or with cross validation to check that the model generalises to new data. Linear regression is simple, fast and easy to interpret, which makes it a strong baseline before trying complex models."
+    },
+    {
+      "id": "l-4",
+      "module_id": "m-2",
+      "title": "Gradient descent intuition",
+      "order_index": 1,
+      "duration_seconds": 980,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "Gradient descent is an optimisation algorithm that repeatedly adjusts parameters to reduce a loss function. Imagine standing on a hill in fog and taking small steps downhill. The gradient is the direction of steepest increase of the loss, so we move in the opposite direction. The update rule is: new weight equals old weight minus the learning rate times the gradient of the loss. The learning rate controls the size of each step. If it is too large, the algorithm can overshoot and diverge. If it is too small, training becomes very slow. Batch gradient descent computes the gradient using all training examples, which is stable but expensive for large datasets. Stochastic gradient descent updates from one example at a time, which is noisy but much faster. Mini-batch gradient descent uses small groups of examples and is the common choice in practice. Feature scaling makes the loss surface rounder and helps gradient descent converge faster. A useful debugging check is to plot the loss after every few iterations. A steadily falling loss means training is working. A loss that goes up or becomes NaN usually means the learning rate is too high. Adding momentum helps the algorithm move faster through flat regions and reduces oscillation."
+    },
+    {
+      "id": "l-5",
+      "module_id": "m-3",
+      "title": "Logistic regression",
+      "order_index": 0,
+      "duration_seconds": 1150,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "Logistic regression is used for classification, where the output is a class label rather than a number. Despite its name, it is a classification algorithm. It computes a weighted sum of the inputs and passes the result through the sigmoid function. The sigmoid maps any number to a probability between zero and one. A threshold of 0.5 is commonly used to decide the class. The loss function for logistic regression is binary cross-entropy, also called log loss. Cross-entropy penalises confident wrong predictions heavily. The decision boundary of logistic regression is linear in the input features. You can add polynomial features to learn non-linear boundaries. Multinomial logistic regression, also called softmax regression, handles more than two classes. Regularisation is important to prevent overfitting. L2 regularisation, also called ridge, shrinks large coefficients. L1 regularisation, called lasso, can drive some coefficients exactly to zero and performs feature selection. Evaluation metrics for classification include accuracy, precision, recall and F1 score. Precision answers how many predicted positives are truly positive. Recall answers how many true positives the model found. Use a confusion matrix to see true positives, true negatives, false positives and false negatives."
+    },
+    {
+      "id": "l-6",
+      "module_id": "m-3",
+      "title": "Model evaluation",
+      "order_index": 1,
+      "duration_seconds": 860,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "Evaluating a model on the same data used for training gives an overly optimistic result. We split data into a training set, a validation set and a test set. The training set fits the model, the validation set tunes hyperparameters and the test set gives a final unbiased estimate. K-fold cross validation divides data into k parts and trains k models, each time holding out a different part. Ten-fold cross validation is a common default. For classification tasks, accuracy alone can be misleading when classes are imbalanced. If 95 percent of examples are negative, a model that always predicts negative gets 95 percent accuracy but is useless. Precision is true positives divided by predicted positives. Recall is true positives divided by all actual positives. F1 score is the harmonic mean of precision and recall. The ROC curve plots true positive rate against false positive rate at many thresholds. AUC measures the area under that curve and ranges from 0.5 for random guessing to 1 for a perfect classifier. For regression tasks, common metrics are mean absolute error, mean squared error and R-squared. Always compare your model against a simple baseline. If a complex model does not beat the baseline, the extra complexity is not justified."
+    },
+    {
+      "id": "l-7",
+      "module_id": "m-4",
+      "title": "Components & props",
+      "order_index": 0,
+      "duration_seconds": 720,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "React applications are built from components. A component is a reusable function that returns UI. Components can be composed together to build complex interfaces from simple pieces. Props are inputs passed from a parent component to a child component. Props are read-only, so a child must never modify them. In TypeScript we define a props interface to describe the shape of the inputs and get type checking. Keys are required when rendering lists of elements. Keys help React identify which items changed, were added or were removed. Without stable keys, React may re-render list items incorrectly. Component names must start with a capital letter so JSX treats them as components instead of HTML tags. Keep components small and focused on one job. Split a large component into smaller parts when it becomes hard to read. Use composition and the children prop instead of deeply nested configuration props. Extract repeated markup into a shared component. Default props or default parameter values provide sensible fallbacks for optional inputs."
+    },
+    {
+      "id": "l-8",
+      "module_id": "m-4",
+      "title": "State & effects",
+      "order_index": 1,
+      "duration_seconds": 890,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "State is data that changes over time inside a component. The useState hook returns the current value and a setter function. Calling the setter schedules a re-render with the new value. Never mutate state directly because React relies on reference equality to detect changes. Use the functional updater form when the next state depends on the previous state. The useEffect hook runs side effects after rendering, such as fetching data, setting timers or subscribing to events. The dependency array controls when an effect runs. An empty array runs the effect once after mount. Omitting the array runs the effect after every render. Always return a cleanup function to cancel subscriptions, timers and fetch requests when the component unmounts. Missing dependencies cause stale data bugs. Derived values should be computed during render instead of stored in extra state. When state is shared between distant components, lift it up to the nearest common parent or use a store such as Zustand. Use React Query for server state because it handles caching, refetching and retries automatically."
+    },
+    {
+      "id": "l-9",
+      "module_id": "m-5",
+      "title": "REST API design",
+      "order_index": 0,
+      "duration_seconds": 1020,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "REST is an architectural style for building web APIs around resources. Resources are identified by URLs such as courses, enrollments and quizzes. HTTP methods express the action: GET reads, POST creates, PUT replaces, PATCH partially updates and DELETE removes. Use plural nouns for collections, for example GET /courses returns a list and GET /courses/:id returns one item. Keep URLs predictable and avoid verbs in the path. HTTP status codes communicate the result. Use 200 for success, 201 for created, 204 for no content, 400 for validation errors, 401 for unauthenticated, 403 for forbidden, 404 for not found and 429 for rate limited. Return a consistent error shape with a code, a message and an optional field name. Validate every request body against a schema and reject unknown fields when needed. Pagination keeps large responses fast; use page and limit or cursor parameters. Version your API, for example under /api/v1, so that breaking changes do not break clients. Document endpoints with an OpenAPI specification. Keep authentication in middleware and ownership checks in the service layer. Cache expensive read endpoints such as the course catalog, and invalidate the cache when the data changes."
+    },
+    {
+      "id": "l-10",
+      "module_id": "m-5",
+      "title": "Authentication with JWT",
+      "order_index": 1,
+      "duration_seconds": 940,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "Authentication proves who a user is. Authorization decides what that user may do. Passwords must never be stored in plain text. Hash them with bcrypt, scrypt or argon2 using a unique salt per password. JSON Web Tokens are signed tokens that carry claims such as user id and role. A short-lived access token is sent with every request in the Authorization header as a Bearer token. A refresh token is stored safely and used to get a new access token when the old one expires. Keep access tokens short-lived to reduce the damage if one leaks. Store refresh tokens on the server, usually hashed, so that you can revoke them on logout. Role-based access control checks the user role in middleware. Common roles are student, instructor and admin. Ownership checks are also required: an instructor may edit only their own courses. Never trust a user id or course id sent by the client for permission decisions. Validate every token signature and expiry before reading its claims. Use HTTPS in production so tokens cannot be intercepted. On the client, send the token in the Authorization header rather than in the URL."
+    },
+    {
+      "id": "l-11",
+      "module_id": "m-6",
+      "title": "Docker & CI/CD",
+      "order_index": 0,
+      "duration_seconds": 1240,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "Docker packages an application and its dependencies into a container image. A container runs the same way on a developer laptop and on a production server. A Dockerfile describes how to build the image. Start from a small base image, copy dependency files first so that layers are cached, install dependencies, then copy the source and build. Use multi-stage builds to keep the final image small by discarding build tools. Docker Compose runs several services together, for example the API, the database and Redis. Continuous integration runs automated checks on every pull request, including linting, type checking, unit tests and a production build. Continuous deployment builds container images after a merge to main and deploys them to staging. Tag each image with the commit SHA so that a rollback is simply a redeploy of the previous tag. Add health-check endpoints so the platform can tell whether a service is alive. Keep secrets out of the repository and inject them as environment variables from a secrets manager. Database migrations must run before the new application version starts and should be backward compatible."
+    },
+    {
+      "id": "l-12",
+      "module_id": "m-7",
+      "title": "VPC deep dive",
+      "order_index": 0,
+      "duration_seconds": 1500,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "A Virtual Private Cloud is an isolated network in AWS where you launch resources. A VPC spans one region and is divided into Availability Zones. Subnets are ranges of IP addresses inside an Availability Zone. Public subnets route traffic to an Internet Gateway so resources can be reached from the internet. Private subnets have no direct route to the internet and are used for databases and application servers. NAT Gateways let private subnet resources make outbound internet connections without allowing inbound traffic. Route tables control where network traffic goes. Security groups are stateful virtual firewalls that allow traffic by port, protocol and source. Network ACLs are stateless filters at the subnet level. Design with at least two Availability Zones for high availability. Place load balancers in public subnets and application servers in private subnets. Use VPC peering or Transit Gateway to connect multiple VPCs. Enable VPC Flow Logs to record network traffic for security analysis. Use private endpoints so that services reach S3 without going through the public internet."
+    },
+    {
+      "id": "l-13",
+      "module_id": "m-8",
+      "title": "Running containers with ECS",
+      "order_index": 0,
+      "duration_seconds": 1395,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "Amazon Elastic Container Service runs Docker containers on a managed cluster. With AWS Fargate you do not manage servers; AWS runs the containers for you. A task definition describes the container image, CPU, memory, environment variables and ports. A service keeps a desired number of tasks running and replaces failed tasks automatically. An Application Load Balancer distributes traffic across healthy tasks. Health checks remove unhealthy tasks from the load balancer. Store container images in Amazon ECR, the Elastic Container Registry. Inject secrets from AWS Secrets Manager or SSM Parameter Store instead of baking them into the image. Set up auto scaling based on CPU usage or request count so that the service handles traffic spikes. Send container logs to CloudWatch Logs for centralised debugging. Use rolling deployments or blue-green deployments to release new versions without downtime. Keep task definitions versioned and deploy them from a CI/CD pipeline. Run tasks in private subnets behind the load balancer, and allow outbound access through NAT Gateways or VPC endpoints. Monitor with CloudWatch metrics and alarms for latency, error rate and task count."
+    },
+    {
+      "id": "l-14",
+      "module_id": "m-8",
+      "title": "Serverless with Lambda",
+      "order_index": 1,
+      "duration_seconds": 1180,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "AWS Lambda runs code on demand without servers to manage. You upload a function and AWS runs it in response to events such as HTTP requests, file uploads or queue messages. You pay only for the compute time you use. A function has a timeout, currently up to fifteen minutes, and a memory limit you configure. Cold starts happen when a new execution environment must be created, which adds latency. Keep deployment packages small and initialise connections outside the handler to reduce cold start time. API Gateway or a function URL connects HTTP clients to Lambda functions. Lambda integrates with S3, SQS, SNS, EventBridge and DynamoDB through event sources. Store configuration in environment variables and secrets in Secrets Manager. Make functions stateless; keep state in a database or object storage. Set concurrency limits to protect downstream systems. Use structured logging and AWS X-Ray for tracing. Test functions locally and in a staging environment. Lambda is a good fit for event-driven tasks such as thumbnail generation, notifications and scheduled jobs. For long-running or steady high-throughput workloads, containers on ECS or Fargate can be cheaper and simpler."
+    },
+    {
+      "id": "l-15",
+      "module_id": "m-9",
+      "title": "Pandas fundamentals",
+      "order_index": 0,
+      "duration_seconds": 900,
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "transcript": "Pandas is the main library for working with tabular data in Python. A DataFrame is a two-dimensional table with labelled rows and columns, and a Series is a single column. You can load data from CSV, Excel, JSON or SQL queries. Use head and info to inspect a new dataset. Missing values are represented as NaN. Use isna to find them and fillna or dropna to handle them. Filtering with boolean masks selects rows that match a condition. groupby groups rows by a key and lets you compute aggregates such as mean, count and sum. merge joins two DataFrames on a common key, similar to a SQL join. apply runs a function on each row or column, but vectorised operations are usually faster. Avoid modifying a DataFrame while iterating over it. Use loc for label-based selection and iloc for position-based selection. Save cleaned data to a new file so the raw data stays unchanged."
+    }
+  ],
+  "enrollments": [
+    {
+      "id": "e-1",
+      "user_id": "u-student-1",
+      "course_id": "c-101",
+      "progress_percent": 33.33,
+      "enrolled_at": "2026-12-13T10:04:11.925Z"
+    },
+    {
+      "id": "e-2",
+      "user_id": "u-student-1",
+      "course_id": "c-102",
+      "progress_percent": 60,
+      "enrolled_at": "2026-12-16T10:04:11.925Z"
+    },
+    {
+      "id": "e-3",
+      "user_id": "u-student-2",
+      "course_id": "c-101",
+      "progress_percent": 0,
+      "enrolled_at": "2026-12-18T10:04:11.925Z"
+    }
+  ],
+  "lecture_progress": [
+    {
+      "id": "lp-1",
+      "enrollment_id": "e-1",
+      "lecture_id": "l-1",
+      "watched_seconds": 640,
+      "completed": true,
+      "last_watched_at": "2026-12-20T10:04:11.925Z"
+    },
+    {
+      "id": "lp-2",
+      "enrollment_id": "e-1",
+      "lecture_id": "l-2",
+      "watched_seconds": 512,
+      "completed": true,
+      "last_watched_at": "2026-12-21T10:04:11.925Z"
+    },
+    {
+      "id": "lp-3",
+      "enrollment_id": "e-2",
+      "lecture_id": "l-7",
+      "watched_seconds": 720,
+      "completed": true,
+      "last_watched_at": "2026-12-19T10:04:11.925Z"
+    },
+    {
+      "id": "lp-4",
+      "enrollment_id": "e-2",
+      "lecture_id": "l-8",
+      "watched_seconds": 890,
+      "completed": true,
+      "last_watched_at": "2026-12-20T10:04:11.925Z"
+    },
+    {
+      "id": "lp-5",
+      "enrollment_id": "e-2",
+      "lecture_id": "l-9",
+      "watched_seconds": 1020,
+      "completed": true,
+      "last_watched_at": "2026-12-22T10:04:11.925Z"
+    }
+  ],
+  "notes": [
+    {
+      "id": "n-1",
+      "user_id": "u-student-1",
+      "lecture_id": "l-3",
+      "timestamp_seconds": 120,
+      "content": "MSE punishes large errors more strongly because errors are squared.",
+      "created_at": "2026-12-21T10:04:11.925Z"
+    }
+  ],
+  "bookmarks": [
+    {
+      "id": "b-1",
+      "user_id": "u-student-1",
+      "lecture_id": "l-4",
+      "timestamp_seconds": 300,
+      "created_at": "2026-12-21T10:04:11.925Z"
+    }
+  ],
+  "assignments": [
+    {
+      "id": "a-1",
+      "course_id": "c-101",
+      "title": "Build a linear regression model",
+      "instructions": "Train a linear regression model on the provided housing dataset. Report MSE and R-squared on the test set and explain your feature scaling.",
+      "rubric": {
+        "accuracy": 40,
+        "explanation": 30,
+        "code_quality": 30
+      },
+      "due_date": "2026-12-30T10:04:11.925Z",
+      "created_at": "2026-12-18T10:04:11.925Z"
+    },
+    {
+      "id": "a-2",
+      "course_id": "c-102",
+      "title": "Build a REST API for a todo app",
+      "instructions": "Create Express endpoints to list, create and delete todos. Add JWT authentication and validate request bodies.",
+      "rubric": {
+        "api_design": 40,
+        "auth": 30,
+        "tests": 30
+      },
+      "due_date": "2027-01-02T10:04:11.925Z",
+      "created_at": "2026-12-19T10:04:11.925Z"
+    }
+  ],
+  "assignment_submissions": [],
+  "quizzes": [
+    {
+      "id": "q-1",
+      "module_id": "m-2",
+      "course_id": "c-101",
+      "title": "Regression Check",
+      "is_ai_generated": false,
+      "generated_from_lecture_id": null,
+      "status": "published",
+      "created_at": "2026-12-13T10:04:11.925Z"
+    },
+    {
+      "id": "q-2",
+      "module_id": "m-5",
+      "course_id": "c-102",
+      "title": "Express Basics (draft)",
+      "is_ai_generated": false,
+      "generated_from_lecture_id": null,
+      "status": "draft",
+      "created_at": "2026-12-21T10:04:11.925Z"
+    }
+  ],
+  "quiz_questions": [
+    {
+      "id": "qq-1",
+      "quiz_id": "q-1",
+      "question_text": "Which loss function is used for linear regression?",
+      "question_type": "mcq",
+      "order_index": 0
+    },
+    {
+      "id": "qq-2",
+      "quiz_id": "q-1",
+      "question_text": "Which statements about gradient descent are true?",
+      "question_type": "multi_select",
+      "order_index": 1
+    },
+    {
+      "id": "qq-3",
+      "quiz_id": "q-1",
+      "question_text": "Name the technique that penalises large coefficients to prevent overfitting.",
+      "question_type": "short_answer",
+      "order_index": 2
+    },
+    {
+      "id": "qq-4",
+      "quiz_id": "q-1",
+      "question_text": "What does R-squared measure?",
+      "question_type": "mcq",
+      "order_index": 3
+    },
+    {
+      "id": "qq-5",
+      "quiz_id": "q-2",
+      "question_text": "Which HTTP method creates a new resource?",
+      "question_type": "mcq",
+      "order_index": 0
+    }
+  ],
+  "quiz_options": [
+    {
+      "id": "qo-1",
+      "question_id": "qq-1",
+      "option_text": "Mean squared error",
+      "is_correct": true
+    },
+    {
+      "id": "qo-2",
+      "question_id": "qq-1",
+      "option_text": "Binary cross-entropy",
+      "is_correct": false
+    },
+    {
+      "id": "qo-3",
+      "question_id": "qq-1",
+      "option_text": "Hinge loss",
+      "is_correct": false
+    },
+    {
+      "id": "qo-4",
+      "question_id": "qq-1",
+      "option_text": "Negative log likelihood",
+      "is_correct": false
+    },
+    {
+      "id": "qo-5",
+      "question_id": "qq-2",
+      "option_text": "It iteratively updates parameters to reduce loss",
+      "is_correct": true
+    },
+    {
+      "id": "qo-6",
+      "question_id": "qq-2",
+      "option_text": "The learning rate controls the step size",
+      "is_correct": true
+    },
+    {
+      "id": "qo-7",
+      "question_id": "qq-2",
+      "option_text": "It always finds the global minimum",
+      "is_correct": false
+    },
+    {
+      "id": "qo-8",
+      "question_id": "qq-2",
+      "option_text": "It only works for classification",
+      "is_correct": false
+    },
+    {
+      "id": "qo-9",
+      "question_id": "qq-4",
+      "option_text": "The fraction of variance in the target explained by the model",
+      "is_correct": true
+    },
+    {
+      "id": "qo-10",
+      "question_id": "qq-4",
+      "option_text": "The number of parameters in the model",
+      "is_correct": false
+    },
+    {
+      "id": "qo-11",
+      "question_id": "qq-4",
+      "option_text": "The speed of training",
+      "is_correct": false
+    },
+    {
+      "id": "qo-12",
+      "question_id": "qq-4",
+      "option_text": "The probability of a correct prediction",
+      "is_correct": false
+    },
+    {
+      "id": "qo-13",
+      "question_id": "qq-5",
+      "option_text": "POST",
+      "is_correct": true
+    },
+    {
+      "id": "qo-14",
+      "question_id": "qq-5",
+      "option_text": "GET",
+      "is_correct": false
+    },
+    {
+      "id": "qo-15",
+      "question_id": "qq-5",
+      "option_text": "DELETE",
+      "is_correct": false
+    },
+    {
+      "id": "qo-16",
+      "question_id": "qq-5",
+      "option_text": "HEAD",
+      "is_correct": false
+    }
+  ],
+  "quiz_attempts": [],
+  "quiz_answers": [],
+  "certificates": [],
+  "badges": [
+    {
+      "id": 1,
+      "name": "First Steps",
+      "description": "Completed your first lecture",
+      "icon_url": null
+    },
+    {
+      "id": 2,
+      "name": "Quiz Whiz",
+      "description": "Scored 90% or more on a quiz",
+      "icon_url": null
+    },
+    {
+      "id": 3,
+      "name": "7-Day Streak",
+      "description": "Learned for seven days in a row",
+      "icon_url": null
+    },
+    {
+      "id": 4,
+      "name": "Course Champion",
+      "description": "Completed a full course",
+      "icon_url": null
+    }
+  ],
+  "user_badges": [
+    {
+      "user_id": "u-student-1",
+      "badge_id": 1,
+      "earned_at": "2026-12-20T10:04:11.925Z"
+    }
+  ],
+  "streaks": [
+    {
+      "user_id": "u-student-1",
+      "current_streak": 5,
+      "longest_streak": 9,
+      "last_active_date": "2026-12-23"
+    }
+  ],
+  "ai_chat_sessions": [],
+  "ai_chat_messages": [],
+  "study_plans": [],
+  "flashcards": [],
+  "recommendations": [],
+  "discussion_threads": [
+    {
+      "id": "th-1",
+      "course_id": "c-101",
+      "created_by": "u-student-1",
+      "title": "Stuck on gradient descent intuition",
+      "created_at": "2026-12-21T10:04:11.925Z"
+    }
+  ],
+  "discussion_posts": [
+    {
+      "id": "p-1",
+      "thread_id": "th-1",
+      "user_id": "u-student-1",
+      "content": "Why does the learning rate matter so much? When I set it high my loss explodes.",
+      "is_flagged": false,
+      "created_at": "2026-12-21T10:04:11.925Z"
+    },
+    {
+      "id": "p-2",
+      "thread_id": "th-1",
+      "user_id": "u-student-2",
+      "content": "A high learning rate makes steps too large, so the algorithm overshoots and can diverge.",
+      "is_flagged": false,
+      "created_at": "2026-12-22T10:04:11.925Z"
+    },
+    {
+      "id": "p-3",
+      "thread_id": "th-1",
+      "user_id": "u-student-2",
+      "content": "Buy cheap essay papers at spammy-link.example !!!",
+      "is_flagged": true,
+      "created_at": "2026-12-22T10:04:11.925Z"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "an-1",
+      "course_id": "c-101",
+      "posted_by": "u-instructor-1",
+      "content": "Welcome to the course! New quiz \"Regression Check\" is now live.",
+      "created_at": "2026-12-19T10:04:11.925Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "nt-1",
+      "user_id": "u-student-1",
+      "title": "Welcome to VertexLearn AI",
+      "body": "Your learning journey starts now. Try the AI tutor on your first course.",
+      "is_read": false,
+      "created_at": "2026-12-13T10:04:11.925Z"
+    },
+    {
+      "id": "nt-2",
+      "user_id": "u-student-1",
+      "title": "New quiz available",
+      "body": "Regression Check is ready in Foundations of Machine Learning.",
+      "is_read": false,
+      "created_at": "2026-12-20T10:04:11.925Z"
+    }
+  ],
+  "course_approvals": [],
+  "payments": [
+    {
+      "id": "pay-1",
+      "user_id": "u-student-1",
+      "course_id": "c-102",
+      "amount": 49,
+      "status": "success",
+      "created_at": "2026-12-16T10:04:11.925Z"
+    },
+    {
+      "id": "pay-2",
+      "user_id": "u-student-2",
+      "course_id": "c-102",
+      "amount": 49,
+      "status": "success",
+      "created_at": "2026-12-17T10:04:11.925Z"
+    },
+    {
+      "id": "pay-3",
+      "user_id": "u-student-2",
+      "course_id": "c-103",
+      "amount": 79,
+      "status": "success",
+      "created_at": "2026-12-19T10:04:11.925Z"
+    }
+  ],
+  "audit_logs": []
+}
