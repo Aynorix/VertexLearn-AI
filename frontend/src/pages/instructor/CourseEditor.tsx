@@ -32,6 +32,11 @@ export default function InstructorCourseEditor() {
   // AI busy state per lecture
   const [busyLecture, setBusyLecture] = useState<string | null>(null)
 
+  // Material upload
+  const [materialFile, setMaterialFile] = useState<File | null>(null)
+  const [materialModuleId, setMaterialModuleId] = useState<string>('')
+  const [uploadingMaterial, setUploadingMaterial] = useState(false)
+
   // Manual quiz builder
   const [showQuizForm, setShowQuizForm] = useState(false)
   const [quizForm, setQuizForm] = useState({
@@ -152,6 +157,22 @@ export default function InstructorCourseEditor() {
       if (courseId) await loadCourse(courseId)
     } catch (err: any) {
       toast.error(err.message)
+    }
+  }
+
+  async function uploadMaterial() {
+    if (!courseId || !materialFile) return toast.error('Select a file')
+    setUploadingMaterial(true)
+    try {
+      await coursesApi.uploadMaterial(courseId, materialFile, materialModuleId || undefined)
+      setMaterialFile(null)
+      setMaterialModuleId('')
+      toast.success('Material uploaded and ready for the AI tutor')
+      if (courseId) await loadCourse(courseId)
+    } catch (err: any) {
+      toast.error(err.message)
+    } finally {
+      setUploadingMaterial(false)
     }
   }
 
@@ -361,9 +382,12 @@ export default function InstructorCourseEditor() {
             )}
           </div>
         )}
-        <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-50">
-          <Save className="h-4 w-4" /> {isNew ? 'Create course' : 'Save changes'}
-        </button>
+
+        <div className="mt-5 space-y-3">
+          <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-50">
+            <Save className="h-4 w-4" /> {isNew ? 'Create course' : 'Save changes'}
+          </button>
+        </div>
       </form>
 
       {!isNew && courseId && (
@@ -374,6 +398,48 @@ export default function InstructorCourseEditor() {
             <div className="mt-4 flex gap-2">
               <input value={newModuleTitle} onChange={(e) => setNewModuleTitle(e.target.value)} placeholder="New module title" className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
               <button onClick={addModule} className="inline-flex items-center gap-1.5 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700"><Plus className="h-4 w-4" /> Add module</button>
+            </div>
+
+            <div className="mt-4 rounded-lg border border-slate-200 p-4 space-y-3">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+                <Plus className="h-4 w-4 text-primary-600" /> Upload material to module
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {modules.length > 0 ? (
+                  <select
+                    value={materialModuleId}
+                    onChange={(e) => setMaterialModuleId(e.target.value)}
+                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  >
+                    <option value="">Select module</option>
+                    {modules.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}
+                  </select>
+                ) : (
+                  <span className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+                    Will create 'Course Materials' module
+                  </span>
+                )}
+                <input
+                  type="file"
+                  accept=".txt,.md,.py,.js,.ts,.html,.css,.json,.csv,.log,.xml,.yaml,.yml"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0] || null
+                    setMaterialFile(f)
+                    if (f && !materialModuleId && modules.length > 0) setMaterialModuleId(modules[0].id)
+                  }}
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <button
+                  onClick={uploadMaterial}
+                  disabled={uploadingMaterial || !materialFile || (modules.length > 0 && !materialModuleId)}
+                  className="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-50"
+                >
+                  {uploadingMaterial ? 'Uploading…' : 'Upload material'}
+                </button>
+              </div>
+              <p className="text-xs text-slate-500">
+                Uploaded text files become lectures with transcripts, so the AI tutor can answer questions from them.
+              </p>
             </div>
 
             <div className="mt-5 space-y-3">

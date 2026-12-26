@@ -5,7 +5,7 @@ import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import Body, Depends, FastAPI, Request, Response
+from fastapi import Body, Depends, FastAPI, File, Form, Request, Response, UploadFile
 from fpdf import FPDF
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -388,6 +388,74 @@ async def add_lecture(
     }
     store.table("lectures").append(lecture)
     store.save()
+    return lecture
+
+
+@app.post("/api/v1/courses/{course_id}/materials", status_code=201)
+async def upload_material(
+    course_id: str,
+    file: UploadFile = File(...),
+    module_id: str = Form(default=""),
+    user: dict = Depends(require_roles(ROLE_INSTRUCTOR, ROLE_SUPER_ADMIN)),
+):
+    course = get_course(course_id)
+    if not course:
+        raise ApiError(404, "NOT_FOUND", "Course not found")
+    if not can_manage_course(user, course):
+        raise ApiError(403, "FORBIDDEN", "Not your course")
+
+    MAX_BYTES = 5 * 1024 * 1024
+    content = await file.read()
+    if len(content) > MAX_BYTES:
+        raise ApiError(400, "VALIDATION_ERROR", "File too large (max 5 MB)")
+
+    TEXT_EXTS = {".txt", ".md", ".py", ".js", ".ts", ".html", ".css", ".json", ".csv", ".log", ".xml", ".yaml", ".yml"}
+    ext = Path(file.filename or "").suffix.lower()
+    if ext not in TEXT_EXTS:
+        raise ApiError(400, "VALIDATION_ERROR", f"Unsupported file type {ext or '(none)'}. Upload a text file (.txt, .md, .py, .js, etc.)")
+
+    try:
+        transcript = content.decode("utf-8")
+    except UnicodeDecodeError:
+        raise ApiError(400, "VALIDATION_ERROR", "File is not valid UTF-8 text")
+
+    if not transcript.strip():
+        raise ApiError(400, "VALIDATION_ERROR", "File is empty")
+
+    if module_id:
+        module = get_module(module_id)
+        if not module or module.get("course_id") != course_id:
+            raise ApiError(404, "NOT_FOUND", "Module not found")
+    else:
+        existing = next(
+            (m for m in store.table("modules")
+             if m.get("course_id") == course_id and m.get("title") == "Course Materials"),
+            None,
+        )
+        if existing:
+            module = existing
+        else:
+            module = {
+                "id": uid(),
+                "course_id": course_id,
+                "title": "Course Materials",
+                "order_index": len(course_modules(course_id)),
+            }
+            store.table("modules").append(module)
+
+    lecture = {
+        "id": uid(),
+        "module_id": module["id"],
+        "title": file.filename or "Untitled material",
+        "video_url": SAMPLE_VIDEO,
+        "transcript": transcript,
+        "duration_seconds": max(300, round((len(transcript.split()) / 140) * 60)),
+        "order_index": len([l for l in store.table("lectures") if l.get("module_id") == module["id"]]),
+        "resource_urls": [],
+    }
+    store.table("lectures").append(lecture)
+    store.save()
+
     return lecture
 
 

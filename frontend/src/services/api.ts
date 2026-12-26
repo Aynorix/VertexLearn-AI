@@ -51,15 +51,18 @@ async function tryRefresh(): Promise<boolean> {
 
 async function request<T>(method: Method, path: string, body?: unknown, retry = true): Promise<T> {
   const { token } = useAuthStore.getState()
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  const headers: Record<string, string> = {}
   if (token) headers.Authorization = `Bearer ${token}`
+  if (body !== undefined && !(body instanceof FormData)) {
+    headers['Content-Type'] = 'application/json'
+  }
 
   let res: globalThis.Response
   try {
     res = await fetch(`${API_BASE}${path}`, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: body !== undefined ? (body instanceof FormData ? body : JSON.stringify(body)) : undefined,
     })
   } catch {
     throw new ApiError('NETWORK_ERROR', 'Cannot reach the API server. Is the backend running on port 4000?')
@@ -127,6 +130,12 @@ export const coursesApi = {
   approve: (courseId: string, decision: 'approved' | 'rejected', comment?: string) =>
     request<Course>('POST', `/courses/${courseId}/approve`, { decision, comment }),
   remove: (id: string) => request<void>('DELETE', `/courses/${id}`),
+  uploadMaterial: (courseId: string, file: File, moduleId?: string) => {
+    const form = new FormData()
+    form.append('file', file)
+    if (moduleId) form.append('module_id', moduleId)
+    return request<any>('POST', `/courses/${courseId}/materials`, form)
+  },
 }
 
 export const instructorApi = {
