@@ -6,12 +6,13 @@ const app = express()
 app.use(cors())
 
 const PORT = Number(process.env.PORT) > 0 ? Number(process.env.PORT) : 4000
-const AUTH_URL = (process.env.AUTH_SERVICE_URL || 'http://127.0.0.1:8001').replace(/\/$/, '')
-const COURSE_URL = (process.env.COURSE_SERVICE_URL || 'http://127.0.0.1:8002').replace(/\/$/, '')
-const ASSESSMENT_URL = (process.env.ASSESSMENT_SERVICE_URL || 'http://127.0.0.1:8003').replace(/\/$/, '')
-const AI_URL = (process.env.AI_SERVICE_URL || 'http://127.0.0.1:8004').replace(/\/$/, '')
-const ENGAGEMENT_URL = (process.env.ENGAGEMENT_SERVICE_URL || 'http://127.0.0.1:8005').replace(/\/$/, '')
-const CORE_URL = (process.env.CORE_SERVICE_URL || 'http://127.0.0.1:3000').replace(/\/$/, '')
+let AUTH_URL = (process.env.AUTH_SERVICE_URL || 'http://127.0.0.1:8001').replace(/\/$/, '')
+let COURSE_URL = (process.env.COURSE_SERVICE_URL || 'http://127.0.0.1:8002').replace(/\/$/, '')
+let ASSESSMENT_URL = (process.env.ASSESSMENT_SERVICE_URL || 'http://127.0.0.1:8003').replace(/\/$/, '')
+let AI_URL = (process.env.AI_SERVICE_URL || 'http://127.0.0.1:8004').replace(/\/$/, '')
+let ENGAGEMENT_URL = (process.env.ENGAGEMENT_SERVICE_URL || 'http://127.0.0.1:8005').replace(/\/$/, '')
+let CORE_URL = (process.env.CORE_SERVICE_URL || 'http://127.0.0.1:3000').replace(/\/$/, '')
+
 const INTERNAL_KEY = process.env.INTERNAL_API_KEY || 'vertexlearn-internal-key'
 
 const SERVICES: Record<string, string> = {
@@ -26,22 +27,22 @@ const SERVICES: Record<string, string> = {
 // On Vercel the gateway and the services are sibling serverless functions in
 // the same deployment, so proxy to them over the same origin instead of
 // localhost service URLs.
-const SERVICE_PATHS: Record<string, string> = {
-  'auth-service': 'auth',
-  'course-service': 'course',
-  'assessment-service': 'assessment',
-  'ai-service': 'ai',
-  'engagement-service': 'engagement',
-  'core-service': 'core',
-}
 if (process.env.VERCEL) {
   const vercelUrl = process.env.VERCEL_URL
   if (vercelUrl) {
     const origin = vercelUrl.startsWith('http') ? vercelUrl : `https://${vercelUrl}`
-    for (const [name, _] of Object.entries(SERVICES)) {
-      const path = SERVICE_PATHS[name] ?? name.replace('-service', '')
-      ;(SERVICES as any)[name] = `${origin}/api/services/${path}`
-    }
+    AUTH_URL = `${origin}/api/services/auth`
+    COURSE_URL = `${origin}/api/services/course`
+    ASSESSMENT_URL = `${origin}/api/services/assessment`
+    AI_URL = `${origin}/api/services/ai`
+    ENGAGEMENT_URL = `${origin}/api/services/engagement`
+    CORE_URL = `${origin}/api/services/core`
+    SERVICES['auth-service'] = AUTH_URL
+    SERVICES['course-service'] = COURSE_URL
+    SERVICES['assessment-service'] = ASSESSMENT_URL
+    SERVICES['ai-service'] = AI_URL
+    SERVICES['engagement-service'] = ENGAGEMENT_URL
+    SERVICES['core-service'] = CORE_URL
   }
 }
 
