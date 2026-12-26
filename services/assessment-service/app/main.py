@@ -16,7 +16,7 @@ from shared.logging import add_metrics_endpoint, get_logger, log_request_middlew
 from shared.redis import cache_delete, cache_get, cache_set  # noqa: E402
 from shared.util import now_iso, uid  # noqa: E402
 
-from .store import store  # noqa: E402
+from store import store  # noqa: E402
 
 setup_logging("assessment-service")
 logger = get_logger("assessment-service")

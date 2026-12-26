@@ -36,7 +36,7 @@ from shared.logging import add_metrics_endpoint, get_logger, log_request_middlew
 from shared.redis import RateLimiter  # noqa: E402
 from shared.util import now_iso, uid  # noqa: E402
 
-from .store import store  # noqa: E402
+from store import store  # noqa: E402
 
 setup_logging("auth-service")
 logger = get_logger("auth-service")

@@ -24,7 +24,7 @@ from shared.redis import cache_get, cache_set  # noqa: E402
 from shared.ratelimit import RateLimiter  # noqa: E402
 from shared.util import now_iso, uid  # noqa: E402
 
-from .rag import (  # noqa: E402
+from rag import (  # noqa: E402
     answer_question,
     compute_recommendations,
     generate_flashcards,
@@ -32,7 +32,7 @@ from .rag import (  # noqa: E402
     generate_study_plan,
     summarize_lecture,
 )
-from .store import store  # noqa: E402
+from store import store  # noqa: E402
 import json as _json
 
 setup_logging("ai-service")
